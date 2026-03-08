@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>基金净值估算工具</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>基金净值估算工具</h1>
+        <p class="subtitle">基于天天基金估值接口 · 本地持仓管理</p>
+      </header>
+
+      <section class="card">
+        <h2>添加基金</h2>
+        <form id="add-form" class="add-form">
+          <div class="form-row">
+            <label>
+              基金代码
+              <input
+                type="text"
+                id="fund-code-input"
+                placeholder="例如：161725"
+                required
+              />
+            </label>
+            <label>
+              持仓金额（元）
+              <input
+                type="number"
+                id="fund-amount-input"
+                placeholder="例如：10000"
+                min="0"
+                step="0.01"
+              />
+            </label>
+            <button type="submit" class="btn primary">添加基金</button>
+          </div>
+          <p id="add-form-message" class="form-message"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2>持仓基金列表</h2>
+          <div class="toolbar-actions">
+            <button id="refresh-all-btn" class="btn secondary">
+              刷新全部估值
+            </button>
+            <button id="sync-today-btn" class="btn secondary">
+              同步当日净值并标记已更新
+            </button>
+          </div>
+        </div>
+        <div class="summary" id="portfolio-summary">
+          <!-- 汇总信息通过脚本填充 -->
+        </div>
+        <div class="table-wrapper">
+          <table class="fund-table">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>基金代码</th>
+                <th>基金名称</th>
+                <th>最新净值<br />（前一交易日）</th>
+                <th>预估净值<br />（今日）</th>
+                <th>预估<br />涨跌幅</th>
+                <th>持仓金额<br />（元）</th>
+                <th>持仓收益<br />（累计，元）</th>
+                <th>预估收益<br />（元）</th>
+                <th>基金类型<br />/ 方向</th>
+                <th>基金风格</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="fund-tbody">
+              <!-- 行通过脚本渲染 -->
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">
+          说明：数据来源于天天基金公开估值接口，仅供学习和参考，非投资建议；持仓记录保存在当前浏览器本地，不会上传到任何服务器。刷新频率为约 1 分钟一次。
+        </p>
+      </section>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+  </html>
+
